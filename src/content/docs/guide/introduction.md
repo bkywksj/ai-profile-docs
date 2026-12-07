@@ -1,7 +1,7 @@
 ---
 title: "这是什么"
 description: "ai-profile 是什么：给桌面应用用的 AI 模型服务配置层，解决各应用各写一份服务商清单而漂移的问题；什么进本库、什么不进，三条设计约定与谁在用。"
-lastUpdated: 2026-11-04
+lastUpdated: 2026-12-07
 ---
 # 这是什么
 
@@ -16,6 +16,12 @@ ai-profile 是一个 Rust crate，为桌面应用提供「让用户配置 AI 模
 
 流式对话的响应解析（0.1.4 起）也在库里，但只做「SSE 字节 → 统一事件」这一层，不发请求、不绑运行时，
 见[流式解码](/api/stream)。
+
+<BilibiliVideo
+  bvid="BV1dhh16qEvE"
+  title="视频讲解：开源一套所有语言通用的 AI 模型接入规范"
+  desc="10 分钟看懂 ai-profile：为什么需要配置层、Rust 怎么调用、用 AI 接入的三种方式，以及 Sigil 和 Reeve 里的实际效果。"
+/>
 
 ## 解决的问题
 
