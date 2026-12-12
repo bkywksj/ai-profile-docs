@@ -12,16 +12,16 @@ ai-profile 已发布到 [crates.io](https://crates.io/crates/ai-profile)，API �
 ```toml
 # Cargo.toml
 [dependencies]
-ai-profile = { version = "0.1", features = ["chat", "client"] }
+ai-profile = { version = "0.2", features = ["chat", "client"] }
 ```
 
 按场景选一行就够：
 
 | 你要做的 | 写法 |
 |---|---|
-| 只要预置数据与纯函数（HTTP 自己发 / 移动端） | `ai-profile = "0.1"` |
-| 再加「获取模型」零成本验证 | `ai-profile = { version = "0.1", features = ["client"] }` |
-| 再加生图 / 视频 / 配音调用 | `ai-profile = { version = "0.1", features = ["client", "image", "video", "tts"] }` |
+| 只要预置数据与纯函数（HTTP 自己发 / 移动端） | `ai-profile = "0.2"` |
+| 再加「获取模型」零成本验证 | `ai-profile = { version = "0.2", features = ["client"] }` |
+| 再加生图 / 视频 / 配音调用 | `ai-profile = { version = "0.2", features = ["client", "image", "video", "tts"] }` |
 
 
 <div class="vp-callout vp-callout-tip"><p class="vp-callout-title">版本号怎么升</p>
@@ -57,7 +57,7 @@ ai-profile = { version = "0.1", features = ["chat", "client"] }
 默认只开 `chat`：
 
 ```toml
-ai-profile = "0.1"                      # = features = ["chat"]
+ai-profile = "0.2"                      # = features = ["chat"]
 ```
 
 ### 不开 client 时你得到什么
@@ -70,7 +70,7 @@ ai-profile = "0.1"                      # = features = ["chat"]
 
 ```toml
 # 只要数据层，HTTP 我自己发
-ai-profile = { version = "0.1", default-features = false, features = ["chat"] }
+ai-profile = { version = "0.2", default-features = false, features = ["chat"] }
 ```
 
 ### 开 client 时多了什么
@@ -97,12 +97,12 @@ reqwest `0.12 → 0.13` 会是本 crate 的 major 变更。
 
 ```toml
 # StoryLoom：对话 + 生图 + 视频 + 语音全都要
-ai-profile = { version = "0.1", features = ["chat", "image", "video", "tts", "client"] }
+ai-profile = { version = "0.2", features = ["chat", "image", "video", "tts", "client"] }
 ```
 
 ```toml
 # sigil：只做对话
-ai-profile = { version = "0.1", features = ["chat", "client"] }
+ai-profile = { version = "0.2", features = ["chat", "client"] }
 ```
 
 `Kind` 枚举的成员是按 feature 编译的 —— 没开 `video` 时 `Kind::Video` 根本不存在，

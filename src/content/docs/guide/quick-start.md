@@ -31,7 +31,7 @@ name = "hello-ai-profile"
 edition = "2021"
 
 [dependencies]
-ai-profile = { version = "0.1", features = ["client"] }
+ai-profile = { version = "0.2", features = ["client"] }
 tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
 ```
 

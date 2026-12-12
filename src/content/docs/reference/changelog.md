@@ -1,8 +1,34 @@
 ---
 title: "更新日志"
-description: "ai-profile 各版本的更新说明：带来了什么、升级要不要改代码，日期与 crate 仓库 CHANGELOG.md 一致；0.1.x 补丁升级只需 cargo update。"
-lastUpdated: 2026-11-27
+description: "ai-profile 各版本的更新说明：带来了什么、升级要不要改代码，日期与 crate 仓库 CHANGELOG.md 一致；补丁升级不用改代码。"
+lastUpdated: 2026-12-12
 ---
+## 0.2.1 · 2026-12-12
+
+**升级只需把 `Cargo.toml` 里的 `ai-profile` 改成 `"0.2.1"` 再 `cargo update -p ai-profile`，不用改代码。** 一处生图修复 + 预置数据更新。
+
+### 修复
+
+- **Kolors 给多张参考图不再 400**：硅基流动的 Kolors 只收单个字符串，`ImageGenParams::images` 有两张以上时原先按数组发，
+  被拒「image should be a string」。现在只收单图的模型只带第一张（请按重要性排序），其余模型照旧按数组发。
+  新增 `media::image::supports_multi_ref(model)` 供应用提前判断，见[多模态生成](/api/media#生图)
+
+### 预置数据
+
+- OpenAI 官方档、Codex 档加入 `gpt-6.3-astra`（OpenAI 2026-12-11 发布的新旗舰，与 6.2 Astra 同价）。**默认模型不动**：它是最贵的一档，且 Codex 账号仍在放量
+- MiniMax 档加入 `MiniMax-M4`（id 区分大小写）。默认仍是 `MiniMax-M3.1-Flash`
+
+## 0.2.0 · 2026-12-08
+
+**升级要把 `Cargo.toml` 里的 `ai-profile` 改成 `"0.2.0"`**（0.x 阶段 Cargo 不会从 0.1 自动升到 0.2），**代码不用改**：
+本版只有新增，没有破坏性变更。
+
+### 新增
+
+- **视频「是否带声」开关**：`VideoGenParams::audio: Option<bool>` 与 `video::supports_audio(endpoint, extra, model)`。
+  用 TTS 配音时，Seedance 1.5 pro / 2.x 默认连声音一起出（多花钱）；要视频原声时，百炼 Vidu q3 与智谱默认却是无声。
+  各家字段见[多模态生成 · 是否带声](/api/media#是否带声020-起)。`None`（默认）不下发，请求体与旧版逐字一致
+
 ## 0.1.9 · 2026-11-27
 
 **升级只需 `cargo update -p ai-profile`，不用改代码。** 两件事：新增[采样参数约束](/api/sampling)

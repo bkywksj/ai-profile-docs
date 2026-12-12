@@ -72,7 +72,7 @@ std::fs::write(format!("shot.{}", img.ext), &img.bytes)?;
 | `prompt` / `negative_prompt` | 提示词 / 反向提示词 |
 | `seed` | 同一角色复用同一 seed 求一致性；`None` 由服务端随机 |
 | `size` | `宽x高`，默认 `720x1280`（9:16 竖屏） |
-| `images` | 参考图（URL 或 base64 data URL）：0 张纯文生图，1 张图生图，多张多图融合 |
+| `images` | 参考图（URL 或 base64 data URL）：0 张纯文生图，1 张图生图，多张多图融合。只收单图的模型（如硅基流动 Kolors）只带第一张，请按重要性排序；要提前判断用 `supports_multi_ref(model)`（0.2.1 起） |
 
 
 <div class="vp-callout vp-callout-warning"><p class="vp-callout-title"><code>size</code> 是请求值，不保证是实际尺寸</p>
@@ -137,6 +137,18 @@ loop {
 | 海螺 | ✅ | 顶层 `last_frame_image`（Hailuo-02 及以上） |
 | 智谱 CogVideoX | ✅ | `image_url` 传 `[首帧, 尾帧]` |
 | Vidu / 硅基流动 / New API 中转站 | ❌ | 宁可不给，也不发一个会被忽略或报错的字段 |
+
+### 是否带声（0.2.0 起）
+
+`VideoGenParams::audio: Option<bool>` 控制成片带不带声音；`None`（默认）不下发，请求体与旧版逐字一致。
+用 TTS 配音时传 `Some(false)` 省钱，要视频原声时传 `Some(true)`。先用 `supports_audio(endpoint, extra, model)` 判断能不能控制：
+
+| 服务商 | 字段 | 服务端默认 |
+|---|---|---|
+| 火山方舟 Seedance 1.5 pro / 2.x | 顶层 `generate_audio` | 带声（1.0 系列没有声音，不下发） |
+| 百炼 Vidu q3 | `parameters.audio` | 无声 |
+| 智谱 CogVideoX / Vidu 图生 | 顶层 `with_audio` | 无声 |
+| 海螺 / 硅基流动 / New API 中转站 | 不下发 | — |
 
 ### 错误翻译
 

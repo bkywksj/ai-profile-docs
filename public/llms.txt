@@ -15,7 +15,7 @@
 
 ## 用法要点
 
-- 依赖：`ai-profile = { version = "0.1", features = [...] }`。默认 feature 只有 chat（纯数据 + 纯函数、零重依赖，能编到 Android / iOS）；验证加 client；生图 / 视频 / 配音再加 image / video / tts。最低 Rust 1.88
+- 依赖：`ai-profile = { version = "0.2", features = [...] }`。默认 feature 只有 chat（纯数据 + 纯函数、零重依赖，能编到 Android / iOS）；验证加 client；生图 / 视频 / 配音再加 image / video / tts。最低 Rust 1.88
 - 公开枚举（VerifyError、ParseError、Kind、Protocol 等）都是 #[non_exhaustive]，match 要带 `_` 分支
 - ServiceConfig 只能用 builder 构造：ServiceConfig::new(protocol, base_url).with_api_key(..).with_model(..)
 - Verifier 建一次、存进全局状态反复用；要代理用 Verifier::from_builder(ai_profile::reqwest::Client::builder().proxy(..))
@@ -27,13 +27,13 @@
 
 ## 谁在用
 
-同一作者的 7 个桌面应用：Sigil、Reeve、本地知识库、一站通、StoryLoom、Prism、AI 标书工作站（当前版本 0.1.9，七个应用均已升级；补丁位升级只需 cargo update）。
+同一作者的 7 个桌面应用：Sigil、Reeve、本地知识库、一站通、StoryLoom、Prism、AI 标书工作站（当前版本 0.2.1，七个应用均已升级；补丁位升级只需 cargo update）。
 
 ## 出品方
 
 湛江市麻章区湖光镇若依科技工作室，MIT License。源码与 issue：https://github.com/bkywksj/ai-profile ；API 参考：https://docs.rs/ai-profile 。
 
-最后更新：2026-11-27（crate 0.1.9）
+最后更新：2026-12-12（crate 0.2.1）
 
 ## 页面索引（自动生成）
 
