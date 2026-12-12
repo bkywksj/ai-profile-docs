@@ -26,9 +26,9 @@ ai-profile 是给应用用的「AI 模型服务配置层」：服务商预置、
 ## 加依赖
 
 ```toml
-ai-profile = "0.1"                                                   # 只要预置与纯函数（可编到移动端）
-ai-profile = { version = "0.1", features = ["client"] }              # + 「获取模型」验证
-ai-profile = { version = "0.1", features = ["client", "image", "video", "tts"] }  # + 多模态调用
+ai-profile = "0.2"                                                   # 只要预置与纯函数（可编到移动端）
+ai-profile = { version = "0.2", features = ["client"] }              # + 「获取模型」验证
+ai-profile = { version = "0.2", features = ["client", "image", "video", "tts"] }  # + 多模态调用
 ```
 
 最低 Rust 1.88。升级同一小版本用 `cargo update -p ai-profile`；升 `0.x` 小版本前先读更新日志。
