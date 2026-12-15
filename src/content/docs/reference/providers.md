@@ -1,7 +1,7 @@
 ---
 title: "服务商清单"
 description: "ai-profile 内置的全部服务商预置：每条的 key、能力、Base URL、默认模型与候选数、协议与最终端点、关思考参数与真实密钥核实日期，同一家共用一个密钥。"
-lastUpdated: 2026-11-27
+lastUpdated: 2026-12-15
 ---
 <!-- 🔴 本页由 scripts/sync-providers.mjs 从 ai-profile 仓库的 docs/providers.md 同步而来。
      那份文件又由 `cargo xtask gen-docs` 从 Rust 源码生成。
@@ -67,7 +67,7 @@ lastUpdated: 2026-11-27
 |---|---|---|---|---|---|
 | `anthropic_official` | Anthropic 官方 | `—` | `claude-opus-5-5` | Anthropic | 未核实 |
 | `claude_code` | Claude Code 客户端（自定义接口地址） | `—` | `claude-opus-5` | Anthropic | 2026-09-22 |
-| `codex` | Codex 客户端（自定义接口地址） | `—` | `gpt-5.6-terra` | OpenAI 兼容 | 未核实 |
+| `codex` | Codex 客户端（自定义接口地址） | `—` | `gpt-6.3-astra` | OpenAI 兼容 | 未核实 |
 | `deepseek` | DeepSeek | `https://api.deepseek.com/v1` | `deepseek-flash` | OpenAI 兼容 | 2026-09-17 |
 | `zhipu` | 智谱 GLM | `https://open.bigmodel.cn/api/paas/v4` | `glm-5.3` | OpenAI 兼容 | 未核实 |
 | `qwen` | 通义千问（阿里云百炼） | `https://dashscope.aliyuncs.com/compatible-mode/v1` | `qwen-plus` | OpenAI 兼容 | 未核实 |

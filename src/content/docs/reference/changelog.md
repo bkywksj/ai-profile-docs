@@ -1,8 +1,20 @@
 ---
 title: "更新日志"
 description: "ai-profile 各版本的更新说明：带来了什么、升级要不要改代码，日期与 crate 仓库 CHANGELOG.md 一致；补丁升级不用改代码。"
-lastUpdated: 2026-12-12
+lastUpdated: 2026-12-15
 ---
+## 0.2.2 · 2026-12-15
+
+**升级只需把 `Cargo.toml` 里的 `ai-profile` 改成 `"0.2.2"` 再 `cargo update -p ai-profile`，不用改代码。** 纯预置数据更新。
+
+### 预置数据
+
+- **Codex 档默认模型换成 `gpt-6.3-astra`**，并移除 `gpt-5.6-sol` / `gpt-5.6-terra`：Codex 12-02 起已把它们从模型选择器撤下，
+  12-23 起旧会话会被自动切到 6.2 Sol / 6.1 Terra。中转站若还没上 6.3，建档后会报 model not found，下拉里 6.2 / 6.1 可选。OpenAI 官方档不动
+- OpenRouter 档补 `openai/gpt-6.3-astra`、`openai/gpt-6.2-astra`、`minimax/minimax-m4`、`deepseek/deepseek-v4.1-flash-1214`、
+  `google/gemini-4-neon`、`google/gemini-4-carbon`
+- DeepSeek 档不变：`deepseek-flash` 12-14 起由服务商切到 V4.1-Flash-1214，id 与限额都没变
+
 ## 0.2.1 · 2026-12-12
 
 **升级只需把 `Cargo.toml` 里的 `ai-profile` 改成 `"0.2.1"` 再 `cargo update -p ai-profile`，不用改代码。** 一处生图修复 + 预置数据更新。
