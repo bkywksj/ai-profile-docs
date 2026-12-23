@@ -27,10 +27,10 @@
 
 ## 谁在用
 
-同一作者的 7 个桌面应用：Sigil、Reeve、本地知识库、一站通、StoryLoom、Prism、AI 标书工作站（当前版本 0.2.2，七个应用均已升级；补丁位升级只需 cargo update）。
+同一作者的 7 个桌面应用：Sigil、Reeve、本地知识库、一站通、StoryLoom、Prism、AI 标书工作站（当前版本 0.2.3，各应用按自己的发版节奏升级；补丁位升级只需 cargo update）。
 
 ## 出品方
 
 湛江市麻章区湖光镇若依科技工作室，MIT License。源码与 issue：https://github.com/bkywksj/ai-profile ；API 参考：https://docs.rs/ai-profile 。
 
-最后更新：2026-12-15（crate 0.2.2）
+最后更新：2026-12-23（crate 0.2.3）

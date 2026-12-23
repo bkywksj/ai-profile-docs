@@ -1,8 +1,27 @@
 ---
 title: "更新日志"
 description: "ai-profile 各版本的更新说明：带来了什么、升级要不要改代码，日期与 crate 仓库 CHANGELOG.md 一致；补丁升级不用改代码。"
-lastUpdated: 2026-12-15
+lastUpdated: 2026-12-23
 ---
+## 0.2.3 · 2026-12-23
+
+**升级只需把 `Cargo.toml` 里的 `ai-profile` 改成 `"0.2.3"` 再 `cargo update -p ai-profile`，不用改代码。** 一处导入修复 + 预置数据更新。
+
+### 修复
+
+- **导入 `ai.profile` 时按地址认出 Anthropic 入口**：`provider: "deepseek"` + `https://api.deepseek.com/anthropic`、又没带 `toolId` 的配置，
+  原先判成 OpenAI 兼容，请求必是 404。规则见[协议页](/api/protocol)
+
+### 预置数据
+
+- **Anthropic 加入 `claude-opus-5-6`、`claude-sonnet-5-6`，官方档默认换成 Opus 5.6**（与 5.5 同价）。Claude Code 中转档默认不动。
+  Opus 5.6 要求组织开启 30 天数据保留，签了零保留且不在豁免内的组织请选 5.5
+- **通义千问默认换成 `qwen3.7-plus`，移除 `qwen-plus` / `qwen-max`**：两者 2027-03-01 停服。已存的配置不会被改，请在停服前自行切换
+- 通义万相移除同一批下线的 `wan2.2-t2i-plus`、`wanx2.1-t2i-turbo` / `-plus`、`wan2.5-t2i-preview`，默认的 `wan2.2-t2i-flash` 不受影响
+- 新增候选：`glm-5.4`（智谱、千帆）、`doubao-seed-2-2-turbo-261215`、`step-5`、`gemini-helium` / `gemini-4-neon` / `gemini-4-carbon`；
+  OpenRouter 补 Opus 5.6、Sonnet 5.6、GLM-5.4、Gemini Helium
+- 补上 GLM-5.4 / 5.3 / 5.3-Flash（1M / 128K）与 MiniMax-M4（1M 窗口）的限额
+
 ## 0.2.2 · 2026-12-15
 
 **升级只需把 `Cargo.toml` 里的 `ai-profile` 改成 `"0.2.2"` 再 `cargo update -p ai-profile`，不用改代码。** 纯预置数据更新。

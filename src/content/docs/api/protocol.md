@@ -129,7 +129,7 @@ if profile.model_fallback {
 `toolId: "claude-code"`。不看 `toolId` 会误判成 OpenAI 兼容，然后请求错端点 ——
 用户得到的是一个 404，完全看不出是协议判错了。
 
-**第 4 条**（0.2.2 之后的版本）：`provider: "deepseek"` + `https://api.deepseek.com/anthropic`，又没带 `toolId`。
+**第 4 条**（0.2.3 起）：`provider: "deepseek"` + `https://api.deepseek.com/anthropic`，又没带 `toolId`。
 只看路径、按整段比：主机名里带 `anthropic` 的不算；末段是 `completions` 的完整端点仍按 OpenAI 兼容。
 
 ## 多条打包
