@@ -112,13 +112,14 @@ if profile.model_fallback {
 
 ## 协议推断
 
-`provider` 字符串到协议的映射，外加**两条兜底**。这两条都来自真实场景，不是防御性编程：
+`provider` 字符串到协议的映射，外加**三条兜底**。这三条都来自真实场景，不是防御性编程：
 
 | 依据 | 判定 |
 |---|---|
 | `provider` 含 `anthropic` / `claude` | Anthropic |
 | `model` 以 `claude-` 开头 | Anthropic |
 | `hints.toolId` 含 `claude` / `anthropic` | Anthropic |
+| `baseURL` 的路径有一段恰好是 `anthropic`，或末段是 `messages` | Anthropic |
 | 其余 | OpenAI 兼容 |
 
 **第 2 条**：密钥限定 `/v1/messages` 的中转卖家，`provider` 常写 `custom`，
@@ -127,6 +128,9 @@ if profile.model_fallback {
 **第 3 条**：某些软件分享中转配置时是 `provider: "custom"` + 空 model +
 `toolId: "claude-code"`。不看 `toolId` 会误判成 OpenAI 兼容，然后请求错端点 ——
 用户得到的是一个 404，完全看不出是协议判错了。
+
+**第 4 条**（0.2.2 之后的版本）：`provider: "deepseek"` + `https://api.deepseek.com/anthropic`，又没带 `toolId`。
+只看路径、按整段比：主机名里带 `anthropic` 的不算；末段是 `completions` 的完整端点仍按 OpenAI 兼容。
 
 ## 多条打包
 
